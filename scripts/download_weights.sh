@@ -43,7 +43,7 @@ rm -r ycb_ichores.zip ycb_ichores
 # Tracebot Canister Dataset
 mkdir -p $dataset_dir/tracebot_canister
 
-wget -O gdrnpp_tracebotcanister_weights.zip "https://tucloud.tuwien.ac.at/index.php/s/oBoTmNZxa6MGKrZ/download"
+wget -O gdrnpp_tracebotcanister_weights.zip "https://tucloud.tuwien.ac.at/index.php/s/Rn2nBrwngQDsQAY/download"
 unzip gdrnpp_tracebotcanister_weights.zip
 cp -r gdrnpp_tracebotcanister_weights.pth $weights_dir/gdrnpp/gdrnpp_tracebotcanister_weights.pth
 rm -r gdrnpp_tracebotcanister_weights.zip gdrnpp_tracebotcanister_weights.pth
