@@ -19,9 +19,11 @@ services:
       - DISPLAY
       - QT_X11_NO_MITSHM=1
       - DATASET=${DATASET}
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - NVIDIA_VISIBLE_DEVICES=all
     env_file: ../config/ros.env
-    command: bash -c "source catkin_ws/devel/setup.bash;
-                      python ./yolo/detect_ros_seg.py --conf-thres 0.8 --weights ./yolo/weights/${DATASET}.pt --camera-topic '$$(rosparam get /pose_estimator/color_topic)'"
+    command: bash -c "source ros2_ws/install/setup.bash;
+                      python ./yolo/detect_ros_seg.py --conf-thres 0.55 --weights /root/yolo/weights/${DATASET}.pt --camera-topic '/pose_estimator/color_topic'"
 
     stdin_open: true
     tty: true 
@@ -42,11 +44,14 @@ services:
       - /etc/localtime:/etc/localtime:ro
       - "../data/weights/gdrnpp:/root/gdrnpp/output:rw"
       - "../data/datasets:/root/gdrnpp/datasets/BOP_DATASETS:rw"
+      - "/home/stefan/DEV/v4r/HSR_ros2/ros2_ws/install/object_detector_msgs:/root/ros2_ws/install/object_detector_msgs:rw"
     environment:
       - DISPLAY
       - QT_X11_NO_MITSHM=1
       - DATASET=${DATASET}
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - NVIDIA_VISIBLE_DEVICES=all
     env_file: ../config/ros.env
-    command: bash -c "source catkin_ws/devel/setup.bash;  rosparam load /root/config/${CONFIG} /pose_estimator; python ./gdrnpp/core/gdrn_modeling/demo/demo_gdrn_ros_robokudo.py --dataset_name ${DATASET}"        
+    command: bash -c " source ros2_ws/install/setup.bash; cd ./gdrnpp/core/gdrn_modeling/demo/; python3 ./demo_gdrn_ros_robokudo.py --dataset_name ${DATASET}"        
     stdin_open: true
     tty: true

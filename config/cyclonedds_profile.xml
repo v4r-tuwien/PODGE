@@ -1,0 +1,18 @@
+<CycloneDDS>
+    <Domain>
+        <General>
+            <AllowMulticast>false</AllowMulticast>
+            <EnableMulticastLoopback>false</EnableMulticastLoopback>
+            <MaxMessageSize>65500B</MaxMessageSize>
+        </General>
+    <Discovery>
+        <ParticipantIndex>auto</ParticipantIndex>
+        <MaxAutoParticipantIndex>100</MaxAutoParticipantIndex>
+        <Peers>
+            <Peer Address="172.18.0.4"/>
+            <Peer Address="172.18.0.3"/>
+            <Peer Address="172.18.0.2"/>
+        </Peers>
+    </Discovery>
+    </Domain>
+</CycloneDDS>
