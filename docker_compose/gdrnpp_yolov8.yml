@@ -44,7 +44,6 @@ services:
       - /etc/localtime:/etc/localtime:ro
       - "../data/weights/gdrnpp:/root/gdrnpp/output:rw"
       - "../data/datasets:/root/gdrnpp/datasets/BOP_DATASETS:rw"
-      - "/home/stefan/DEV/v4r/HSR_ros2/ros2_ws/install/object_detector_msgs:/root/ros2_ws/install/object_detector_msgs:rw"
     environment:
       - DISPLAY
       - QT_X11_NO_MITSHM=1
