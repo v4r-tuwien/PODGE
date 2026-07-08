@@ -1,7 +1,7 @@
 version: '2.4'
 services:
   grounded_sam2_ros:
-    image: grounded_sam2_ros
+    image: grounded_sam2_ros:fixed-gpu
     privileged: true
     build:
       context: ../object_detectors/grounded_sam2_ros
@@ -17,6 +17,6 @@ services:
       - QT_X11_NO_MITSHM=1
       - NVIDIA_DRIVER_CAPABILITIES=all
     env_file: ../config/ros.env
-    command: bash -c "source /opt/ros/noetic/setup.bash; source /root/catkin_ws/devel/setup.bash; python3.10 -m pip install --no-build-isolation -e grounding_dino; rosrun grounded_sam_2 grounded_sam_2_ros.py"
+    command: bash -c "source /opt/ros/noetic/setup.bash && source /root/catkin_ws/devel/setup.bash && python3.10 /root/catkin_ws/src/grounded_sam_2/src/grounded_sam_2_ros.py"
     stdin_open: true
-    tty: true 
+    tty: true
