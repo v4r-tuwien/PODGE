@@ -1,19 +1,23 @@
 version: '2.4'
 services:
   yolo:
-    image: yolo
-    container_name: yolov8_ros
-    privileged: true
+    image: yolo_ros2:latest
+    container_name: yolov8_ros2
     build:
       context: ../object_detectors/yolov8_sasha/docker
-      dockerfile: dockerfile_ros
+      dockerfile: Dockerfile.ros2
     network_mode: "host"
-    runtime: "nvidia"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu, compute, utility, graphics]
     volumes:
-      - /dev/bus/usb:/dev/bus/usb
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
       - ../object_detectors/yolov8_sasha/:/root/yolo
-      - "../data/weights/yolov8:/root/yolo/weights:rw"
+      - ../data/weights/yolov8:/root/yolo/weights:rw
       - ../config:/root/config
     environment: 
       - DISPLAY
@@ -22,28 +26,32 @@ services:
       - NVIDIA_DRIVER_CAPABILITIES=all
       - NVIDIA_VISIBLE_DEVICES=all
     env_file: ../config/ros.env
-    command: bash -c "source ros2_ws/install/setup.bash;
-                      python ./yolo/detect_ros_seg.py --conf-thres 0.55 --weights /root/yolo/weights/${DATASET}.pt --camera-topic '/pose_estimator/color_topic'"
-
+    command: bash -c "python3 /root/yolo/detect_ros_seg.py --conf-thres 0.55 --weights /root/yolo/weights/${DATASET}.pt --camera-topic '/pose_estimator/color_topic'"
     stdin_open: true
     tty: true 
 
   gdrnpp:
-    image: gdrnpp
-    container_name: gdrnpp_ros
+    image: gdrnpp_ros2:latest 
+    container_name: gdrnpp_ros2
     build:
       context: ../pose_estimators/gdrnpp_sasha/docker
-      dockerfile: dockerfile_ros
+      dockerfile: Dockerfile.ros2
     network_mode: "host"
-    runtime: "nvidia"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu, compute, utility, graphics]
     volumes:
-      - "../pose_estimators/gdrnpp_sasha/:/root/gdrnpp:rw"
+      - ../pose_estimators/gdrnpp_sasha/:/root/gdrnpp:rw
       - ../pose_estimators/gdrnpp_sasha/.torch_cache:/root/.cache/torch
       - ../config:/root/config
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
       - /etc/localtime:/etc/localtime:ro
-      - "../data/weights/gdrnpp:/root/gdrnpp/output:rw"
-      - "../data/datasets:/root/gdrnpp/datasets/BOP_DATASETS:rw"
+      - ../data/weights/gdrnpp:/root/gdrnpp/output:rw
+      - ../data/datasets:/root/gdrnpp/datasets/BOP_DATASETS:rw
     environment:
       - DISPLAY
       - QT_X11_NO_MITSHM=1
@@ -51,6 +59,6 @@ services:
       - NVIDIA_DRIVER_CAPABILITIES=all
       - NVIDIA_VISIBLE_DEVICES=all
     env_file: ../config/ros.env
-    command: bash -c " source ros2_ws/install/setup.bash; cd ./gdrnpp/core/gdrn_modeling/demo/; python3 ./demo_gdrn_ros_robokudo.py --dataset_name ${DATASET}"        
+    command: bash -c "cd /root/gdrnpp/core/gdrn_modeling/demo/ && python3 ./demo_gdrn_ros_robokudo.py --dataset_name ${DATASET}"
     stdin_open: true
     tty: true
